@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexa Labs — Landing pages que convertem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --magenta:#E626F2;
+    --ink:#0D0B12;
+    --ink-soft:#17131E;
+    --cream:#FDF6EC;
+    --muted:#8A8390;
+    --line:rgba(13,11,18,0.12);
+    --line-dark:rgba(253,246,236,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--cream);color:var(--ink);font-family:'Inter',sans-serif;overflow-x:hidden;}
+  @media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important;}}
+  h1,h2,h3,.display{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:0.01em;line-height:0.95;}
+  .mono{font-family:'JetBrains Mono',monospace;letter-spacing:0.12em;text-transform:uppercase;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+  nav{position:sticky;top:0;z-index:50;background:rgba(253,246,236,0.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;}
+  .logo{font-family:'Anton',sans-serif;font-size:22px;letter-spacing:0.02em;}
+  .logo span{color:var(--magenta);}
+  .nav-cta{background:var(--ink);color:var(--cream);font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;padding:11px 22px;border-radius:100px;transition:background 0.2s ease;}
+  .nav-cta:hover{background:var(--magenta);}
+
+  .hero{position:relative;background:var(--ink);color:var(--cream);padding:120px 0 100px;overflow:hidden;isolation:isolate;}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 800px 500px at 15% -10%, rgba(230,38,242,0.35), transparent 60%),radial-gradient(ellipse 600px 400px at 100% 110%, rgba(230,38,242,0.22), transparent 60%);z-index:-1;}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--magenta);margin-bottom:26px;}
+  .eyebrow .bar{width:26px;height:1px;background:var(--magenta);}
+  .hero h1{font-size:clamp(44px, 8vw, 96px);max-width:920px;}
+  .hero h1 em{font-style:normal;color:var(--magenta);}
+  .hero p.sub{max-width:560px;font-size:18px;line-height:1.6;color:rgba(253,246,236,0.72);margin-top:28px;}
+  .hero-actions{display:flex;align-items:center;gap:24px;margin-top:44px;flex-wrap:wrap;}
+  .btn-primary{background:var(--magenta);color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:13.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:17px 34px;border-radius:100px;display:inline-block;transition:transform 0.2s ease, box-shadow 0.2s ease;}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(230,38,242,0.35);}
+  .btn-ghost{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:0.06em;color:rgba(253,246,236,0.8);border-bottom:1px solid var(--line-dark);padding-bottom:4px;}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,auto);gap:56px;margin-top:80px;padding-top:36px;border-top:1px solid var(--line-dark);max-width:720px;}
+  .stat-num{font-family:'Anton',sans-serif;font-size:36px;color:var(--cream);}
+  .stat-label{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-top:6px;}
+
+  section{position:relative;z-index:1;padding:110px 0;}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:64px;flex-wrap:wrap;}
+  .section-eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--magenta);margin-bottom:14px;display:block;}
+  .section-head h2{font-size:clamp(30px,4.2vw,50px);max-width:560px;}
+  .section-head p{max-width:360px;color:var(--muted);font-size:15.5px;line-height:1.65;}
+
+  .method{background:var(--cream);}
+  .method-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .method-card{background:var(--cream);padding:36px 28px;position:relative;}
+  .method-id{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--magenta);letter-spacing:0.1em;}
+  .method-card h3{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:21px;margin:20px 0 12px;line-height:1.15;}
+  .method-card p{font-size:14px;color:var(--muted);line-height:1.6;}
+  @media (max-width:860px){.method-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.method-grid{grid-template-columns:1fr;}}
+
+  .portfolio{background:var(--ink);color:var(--cream);}
+  .portfolio .section-head p{color:rgba(253,246,236,0.55);}
+  .case-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+  @media (max-width:860px){.case-grid{grid-template-columns:1fr;}}
+  .case-card{border:1px solid var(--line-dark);border-radius:14px;overflow:hidden;background:var(--ink-soft);transition:transform 0.3s ease, border-color 0.3s ease;}
+  .case-card:hover{transform:translateY(-6px);border-color:rgba(230,38,242,0.4);}
+  .case-mock{height:220px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  .case-mock .browser-bar{position:absolute;top:0;left:0;right:0;height:30px;background:rgba(0,0,0,0.25);display:flex;align-items:center;gap:6px;padding:0 14px;}
+  .browser-bar span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.35);}
+  .mock-a{background:linear-gradient(160deg,#3a2c04,#1c1500 70%);}
+  .mock-a .mock-content{color:#F2C744;font-family:'Anton',sans-serif;text-align:center;padding-top:20px;}
+  .mock-a .mock-content .tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.14em;color:rgba(242,199,68,0.6);margin-bottom:8px;text-transform:uppercase;}
+  .mock-a .mock-content h4{font-size:28px;}
+  .mock-a .mock-btn{margin-top:16px;display:inline-block;background:#F2C744;color:#1c1500;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;padding:8px 18px;border-radius:4px;text-transform:uppercase;}
+  .mock-b{background:linear-gradient(160deg,#0c1c10,#050a06 70%);}
+  .mock-b .mock-content{color:#8CF23E;font-family:'Anton',sans-serif;text-align:center;padding-top:20px;}
+  .mock-b .mock-content .tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.14em;color:rgba(140,242,62,0.6);margin-bottom:8px;text-transform:uppercase;}
+  .mock-b .mock-content h4{font-size:26px;}
+  .mock-b .mock-btn{margin-top:16px;display:inline-block;background:#8CF23E;color:#08210a;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;padding:8px 18px;border-radius:4px;text-transform:uppercase;}
+  .case-info{padding:26px 28px 30px;}
+  .case-info .case-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--magenta);margin-bottom:10px;display:block;}
+  .case-info h3{font-size:20px;margin-bottom:10px;}
+  .case-info p{font-size:14px;color:rgba(253,246,236,0.6);line-height:1.6;margin-bottom:18px;}
+  .case-metrics{display:flex;gap:24px;}
+  .case-metrics div{font-family:'JetBrains Mono',monospace;}
+  .case-metrics .num{font-size:20px;color:var(--cream);font-weight:600;}
+  .case-metrics .lbl{font-size:10px;color:rgba(253,246,236,0.4);letter-spacing:0.06em;text-transform:uppercase;margin-top:2px;}
+
+  .proof{background:var(--cream);}
+  .quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  @media (max-width:900px){.quote-grid{grid-template-columns:1fr;}}
+  .quote-card{background:var(--cream);padding:34px 30px;}
+  .quote-card p{font-size:15.5px;line-height:1.65;margin-bottom:22px;}
+  .quote-who{display:flex;align-items:center;gap:12px;}
+  .avatar{width:36px;height:36px;border-radius:50%;background:var(--magenta);display:flex;align-items:center;justify-content:center;font-family:'Anton',sans-serif;color:var(--ink);font-size:14px;}
+  .quote-who .name{font-size:13.5px;font-weight:600;}
+  .quote-who .role{font-size:12px;color:var(--muted);}
+
+  .final{background:var(--magenta);color:var(--ink);text-align:center;padding:130px 0;position:relative;overflow:hidden;}
+  .final h2{font-size:clamp(36px,6.5vw,68px);max-width:760px;margin:0 auto 26px;}
+  .final p{max-width:480px;margin:0 auto 40px;font-size:16.5px;color:rgba(13,11,18,0.7);}
+  .btn-dark{background:var(--ink);color:var(--cream);font-family:'JetBrains Mono',monospace;font-size:13.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:18px 38px;border-radius:100px;display:inline-block;transition:transform 0.2s ease;}
+  .btn-dark:hover{transform:translateY(-2px);}
+
+  footer{background:var(--ink);color:rgba(253,246,236,0.5);padding:40px 0;}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  footer .logo{color:var(--cream);font-size:16px;}
+  footer .mono{font-size:11px;letter-spacing:0.08em;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">NEXA<span>·</span>LABS</div>
+    <a href="#contato" class="nav-cta">Falar com a gente</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="bar"></span>NEXA LABS · DIGITAL SOLUTIONS</div>
+    <h1>Sua oferta merece uma página<br>que <em>converte</em>, não só que existe.</h1>
+    <p class="sub">Projetamos e construímos landing pages de alta conversão para lançamentos, infoprodutos e ofertas digitais. Estrutura, copy e design pensados pra uma única coisa: transformar visita em venda.</p>
+    <div class="hero-actions">
+      <a href="#contato" class="btn-primary">Quero minha página</a>
+      <a href="#portfolio" class="btn-ghost">Ver projetos →</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">4.8×</div><div class="stat-label">Aumento médio na taxa<br>de conversão</div></div>
+      <div><div class="stat-num">72h</div><div class="stat-label">Prazo médio de<br>entrega</div></div>
+      <div><div class="stat-num">30+</div><div class="stat-label">Páginas de venda<br>no ar</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="method" id="metodo">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="section-eyebrow">Como trabalhamos</span>
+        <h2>Do briefing ao ar em quatro etapas.</h2>
+      </div>
+      <p>Nada de template genérico. Cada página nasce da sua oferta, do seu público e do que precisa ser provado antes do clique.</p>
+    </div>
+    <div class="method-grid">
+      <div class="method-card"><div class="method-id">N.01</div><h3>Diagnóstico</h3><p>Entendemos sua oferta, seu público e onde as pessoas hoje travam antes de comprar.</p></div>
+      <div class="method-card"><div class="method-id">N.02</div><h3>Copy & estrutura</h3><p>Montamos o argumento de venda: a ordem certa de promessa, prova e objeção.</p></div>
+      <div class="method-card"><div class="method-id">N.03</div><h3>Design & build</h3><p>Criamos a identidade visual da página e construímos ela, responsiva e rápida.</p></div>
+      <div class="method-card"><div class="method-id">N.04</div><h3>Otimização</h3><p>Acompanhamos os primeiros dias no ar e ajustamos com base em dado real.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio" id="portfolio">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="section-eyebrow">Projetos recentes</span>
+        <h2>Páginas que já colocamos no ar.</h2>
+      </div>
+      <p>Dois exemplos reais de estrutura e direção de arte que aplicamos em lançamentos de infoproduto.</p>
+    </div>
+    <div class="case-grid">
+      <div class="case-card">
+        <div class="case-mock mock-a">
+          <div class="browser-bar"><span></span><span></span><span></span></div>
+          <div class="mock-content">
+            <div class="tag">Maratona · 4 aulas</div>
+            <h4>Do Zero ao<br>Topo</h4>
+            <div class="mock-btn">Garantir vaga</div>
+          </div>
+        </div>
+        <div class="case-info">
+          <span class="case-eyebrow">Evento gratuito</span>
+          <h3>Funil de aula ao vivo</h3>
+          <p>Página de captura com narrativa de bastidor, prova social em depoimentos e CTA repetido a cada bloco de conteúdo.</p>
+          <div class="case-metrics">
+            <div><div class="num">38%</div><div class="lbl">Taxa de opt-in</div></div>
+            <div><div class="num">4 blocos</div><div class="lbl">De conteúdo</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-mock mock-b">
+          <div class="browser-bar"><span></span><span></span><span></span></div>
+          <div class="mock-content">
+            <div class="tag">Aula exclusiva</div>
+            <h4>O Grande<br>Salto</h4>
+            <div class="mock-btn">Quero participar</div>
+          </div>
+        </div>
+        <div class="case-info">
+          <span class="case-eyebrow">Mentoria digital</span>
+          <h3>Página de vendas + mentor</h3>
+          <p>Estrutura em promessa, prova de faturamento e apresentação pessoal do mentor, com CTA fixo na versão desktop.</p>
+          <div class="case-metrics">
+            <div><div class="num">2.1×</div><div class="lbl">Mais inscritos</div></div>
+            <div><div class="num">100%</div><div class="lbl">Responsiva</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proof">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="section-eyebrow">Quem já construiu com a gente</span>
+        <h2>Resultado é o que fala.</h2>
+      </div>
+    </div>
+    <div class="quote-grid">
+      <div class="quote-card">
+        <p>"A página ficou pronta em três dias e a conversão do lançamento quase dobrou em relação à anterior."</p>
+        <div class="quote-who"><div class="avatar">R</div><div><div class="name">Rafaela M.</div><div class="role">Infoprodutora</div></div></div>
+      </div>
+      <div class="quote-card">
+        <p>"Time entendeu minha oferta rápido e trouxe uma direção visual que eu nunca teria pensado sozinho."</p>
+        <div class="quote-who"><div class="avatar">D</div><div><div class="name">Diego A.</div><div class="role">Mentor de negócios</div></div></div>
+      </div>
+      <div class="quote-card">
+        <p>"Processo direto, sem enrolação. Recebi relatório de conversão logo na primeira semana no ar."</p>
+        <div class="quote-who"><div class="avatar">C</div><div><div class="name">Camila S.</div><div class="role">Coach de carreira</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="contato">
+  <div class="wrap">
+    <h2>Vamos construir a página do seu próximo lançamento.</h2>
+    <p>Conte pra gente sobre sua oferta e devolvemos uma proposta com prazo e estrutura em até 24h.</p>
+    <a href="#" class="btn-dark">Iniciar meu projeto</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">NEXA·LABS</div>
+    <div class="mono">© 2026 NEXA LABS — DIGITAL SOLUTIONS</div>
+  </div>
+</footer>
+
+</body>
+</html>
